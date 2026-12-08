@@ -1,0 +1,19 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+
+# environment
+.env
+
+# data
+data/
+
+# jupyter
+.ipynb_checkpoints/
+
+# macos
+.DS_Store
+
+# pycharm
+.idea/
