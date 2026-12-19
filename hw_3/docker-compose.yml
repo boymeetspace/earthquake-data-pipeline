@@ -1,0 +1,28 @@
+services:
+  superset:
+    build: .
+    container_name: earthquake-superset
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      SUPERSET_HOME: /app/superset_home
+
+    ports:
+      - "127.0.0.1:13000:8088"
+
+    volumes:
+      - superset_data:/app/superset_home
+
+    networks:
+      - earthquake_network
+
+networks:
+  earthquake_network:
+    external: true
+    name: earthquake-data-pipeline_default
+
+volumes:
+  superset_data:
